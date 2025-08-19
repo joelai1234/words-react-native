@@ -1,21 +1,22 @@
-import React, { useState, useRef } from 'react';
-import { 
-  View, 
-  StyleSheet, 
-  ScrollView,
-  Dimensions,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
-  ActivityIndicator,
-  Text
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useWordCards } from '@/hooks/useWordCards';
-import { WordCard } from '@/components/WordCard';
-import { TopNavBar } from '@/components/Navigation/TopNavBar';
 import { BottomNavBar } from '@/components/Navigation/BottomNavBar';
+import { TopNavBar } from '@/components/Navigation/TopNavBar';
+import { WordCard } from '@/components/WordCard';
 import { Colors } from '@/constants/Colors';
 import { Spacing } from '@/constants/dimensions';
+import { useWordCards } from '@/hooks/useWordCards';
+import { useAudioPlayer } from 'expo-audio';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  Dimensions,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -25,6 +26,33 @@ export const WordCardScreen: React.FC = () => {
   const scrollViewRef = useRef<ScrollView>(null);
   
   const { data, isLoading, error } = useWordCards();
+
+  const currentAudioUrl = useMemo(() => {
+    return data?.cards[currentIndex]?.audio_url || null;
+  }, [data, currentIndex]);
+
+  const audioPlayer = useAudioPlayer(currentAudioUrl ? { uri: currentAudioUrl } : null);
+  // const audioPlayer = useAudioPlayer( 'https://speech.wordup.com.tw/1d615b158ff0d31ecaf262e1991546473d2efd459cdbb11bd14cbee647d91edd.mp3' );
+
+  const handlePlayAudio = () => {
+    if (currentAudioUrl && audioPlayer) {
+      try {
+        if (audioPlayer.seekTo) {
+          audioPlayer.seekTo(0);
+        }
+        if (audioPlayer.play) {
+          audioPlayer.play();
+          console.log('Manually playing audio for card:', currentIndex);
+        }
+      } catch (error) {
+        console.error('Error playing audio:', error);
+      }
+    }
+  };
+
+  useEffect(() => {
+    handlePlayAudio();
+  }, [currentIndex]); // Auto-play when card changes
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const offsetX = event.nativeEvent.contentOffset.x;
@@ -114,7 +142,7 @@ export const WordCardScreen: React.FC = () => {
         scrollEventThrottle={16}
         style={styles.scrollView}
       >
-        {data.cards.map((card, index) => (
+        {data.cards.map((card) => (
           <View key={card.id} style={styles.cardContainer}>
             <WordCard card={card} />
           </View>
