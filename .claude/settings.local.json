@@ -6,7 +6,8 @@
       "Bash(ls:*)",
       "Bash(rm:*)",
       "Bash(npm start)",
-      "WebFetch(domain:docs.expo.dev)"
+      "WebFetch(domain:docs.expo.dev)",
+      "Bash(npm test:*)"
     ],
     "deny": [],
     "ask": []
