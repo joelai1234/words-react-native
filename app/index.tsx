@@ -1,6 +1,6 @@
+import { WordCardScreenOptimized } from '@/screens/WordCardScreenOptimized';
 import React from 'react';
-import { WordCardScreen } from '@/screens/WordCardScreen';
 
 export default function App() {
-  return <WordCardScreen />;
+  return <WordCardScreenOptimized />;
 }

@@ -5,16 +5,15 @@ import { Colors } from '@/constants/Colors';
 import { Spacing } from '@/constants/dimensions';
 import { useWordCards } from '@/hooks/useWordCards';
 import { useAudioPlayer } from 'expo-audio';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Dimensions,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  ScrollView,
+  FlatList,
   StyleSheet,
   Text,
-  View
+  View,
+  ViewToken
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -23,7 +22,7 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 export const WordCardScreen: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [starredCards, setStarredCards] = useState<Set<number>>(new Set());
-  const scrollViewRef = useRef<ScrollView>(null);
+  const flatListRef = useRef<FlatList>(null);
   
   const { data, isLoading, error } = useWordCards();
 
@@ -34,7 +33,7 @@ export const WordCardScreen: React.FC = () => {
   const audioPlayer = useAudioPlayer(currentAudioUrl ? { uri: currentAudioUrl } : null);
   // const audioPlayer = useAudioPlayer( 'https://speech.wordup.com.tw/1d615b158ff0d31ecaf262e1991546473d2efd459cdbb11bd14cbee647d91edd.mp3' );
 
-  const handlePlayAudio = () => {
+  const handlePlayAudio = useCallback(() => {
     if (currentAudioUrl && audioPlayer) {
       try {
         if (audioPlayer.seekTo) {
@@ -48,21 +47,30 @@ export const WordCardScreen: React.FC = () => {
         console.error('Error playing audio:', error);
       }
     }
-  };
+  }, [currentAudioUrl, audioPlayer, currentIndex]);
 
   useEffect(() => {
     handlePlayAudio();
-  }, [currentIndex]); // Auto-play when card changes
+  }, [currentIndex, handlePlayAudio]); // Auto-play when card changes
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const offsetX = event.nativeEvent.contentOffset.x;
-    const newIndex = Math.round(offsetX / SCREEN_WIDTH);
-    if (newIndex !== currentIndex && newIndex >= 0 && data && newIndex < data.cards.length) {
-      setCurrentIndex(newIndex);
-    }
-  };
+  const onViewableItemsChanged = useCallback(
+    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+      if (viewableItems.length > 0 && viewableItems[0].index !== null) {
+        setCurrentIndex(viewableItems[0].index);
+      }
+    },
+    []
+  );
 
-  const handlePrevious = () => {
+  const viewabilityConfig = useMemo(
+    () => ({
+      itemVisiblePercentThreshold: 50,
+      minimumViewTime: 200,
+    }),
+    []
+  );
+
+  const handlePrevious = useCallback(() => {
     if (!data) return;
     let newIndex: number;
     if (currentIndex > 0) {
@@ -71,11 +79,11 @@ export const WordCardScreen: React.FC = () => {
       // Wrap to last card
       newIndex = data.cards.length - 1;
     }
-    scrollViewRef.current?.scrollTo({ x: newIndex * SCREEN_WIDTH, animated: true });
+    flatListRef.current?.scrollToIndex({ index: newIndex, animated: true });
     setCurrentIndex(newIndex);
-  };
+  }, [currentIndex, data]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (!data) return;
     let newIndex: number;
     if (currentIndex < data.cards.length - 1) {
@@ -84,11 +92,11 @@ export const WordCardScreen: React.FC = () => {
       // Wrap to first card
       newIndex = 0;
     }
-    scrollViewRef.current?.scrollTo({ x: newIndex * SCREEN_WIDTH, animated: true });
+    flatListRef.current?.scrollToIndex({ index: newIndex, animated: true });
     setCurrentIndex(newIndex);
-  };
+  }, [currentIndex, data]);
 
-  const handleStar = () => {
+  const handleStar = useCallback(() => {
     if (!data) return;
     const currentCardId = data.cards[currentIndex].id;
     setStarredCards(prev => {
@@ -100,15 +108,35 @@ export const WordCardScreen: React.FC = () => {
       }
       return newSet;
     });
-  };
+  }, [currentIndex, data]);
 
-  const handleBack = () => {
+  const handleBack = useCallback(() => {
     console.log('Back pressed');
-  };
+  }, []);
 
-  const handleMore = () => {
+  const handleMore = useCallback(() => {
     console.log('More pressed');
-  };
+  }, []);
+
+  const renderCard = useCallback(
+    ({ item }: { item: any }) => (
+      <View style={styles.cardContainer}>
+        <WordCard card={item} />
+      </View>
+    ),
+    []
+  );
+
+  const getItemLayout = useCallback(
+    (_: any, index: number) => ({
+      length: SCREEN_WIDTH,
+      offset: SCREEN_WIDTH * index,
+      index,
+    }),
+    []
+  );
+
+  const keyExtractor = useCallback((item: any) => item.id.toString(), []);
 
   if (isLoading) {
     return (
@@ -143,21 +171,24 @@ export const WordCardScreen: React.FC = () => {
         onMore={handleMore}
       />
       
-      <ScrollView
-        ref={scrollViewRef}
+      <FlatList
+        ref={flatListRef}
+        data={data.cards}
+        renderItem={renderCard}
+        keyExtractor={keyExtractor}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onMomentumScrollEnd={handleScroll}
-        scrollEventThrottle={16}
+        onViewableItemsChanged={onViewableItemsChanged}
+        viewabilityConfig={viewabilityConfig}
+        getItemLayout={getItemLayout}
+        initialNumToRender={2}
+        maxToRenderPerBatch={3}
+        windowSize={5}
+        removeClippedSubviews={true}
+        initialScrollIndex={0}
         style={styles.scrollView}
-      >
-        {data.cards.map((card) => (
-          <View key={card.id} style={styles.cardContainer}>
-            <WordCard card={card} />
-          </View>
-        ))}
-      </ScrollView>
+      />
 
       <BottomNavBar 
         onPrevious={handlePrevious}
