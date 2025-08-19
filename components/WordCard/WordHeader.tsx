@@ -49,7 +49,7 @@ export const WordHeader: React.FC<WordHeaderProps> = ({ word, phonetic }) => {
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
+    alignItems: 'flex-start',
     marginBottom: Spacing.xl,
   },
   word: {

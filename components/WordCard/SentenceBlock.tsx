@@ -11,8 +11,8 @@ interface SentenceBlockProps {
 export const SentenceBlock: React.FC<SentenceBlockProps> = ({ sentences }) => {
   if (!sentences || sentences.length === 0) return null;
 
-  const handlePlayPress = (index: number) => {
-    console.log(`Play sentence ${index}`);
+  const handlePlayPress = (index: number, type: 'en' | 'zh') => {
+    console.log(`Play sentence ${index} in ${type}`);
   };
 
   const renderSentencePair = (index: number) => {
@@ -22,20 +22,29 @@ export const SentenceBlock: React.FC<SentenceBlockProps> = ({ sentences }) => {
     if (!englishSentence) return null;
 
     return (
-      <View key={index} style={styles.sentencePair}>
-        <TouchableOpacity 
-          style={styles.playButton}
-          onPress={() => handlePlayPress(index)}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="play-circle" size={32} color={Colors.wordCard.text.secondary} />
-        </TouchableOpacity>
-        <View style={styles.sentenceContent}>
+      <View key={index} style={styles.sentencePairContainer}>
+        <View style={styles.sentencePair}>
+          <TouchableOpacity 
+            style={styles.playButton}
+            onPress={() => handlePlayPress(index, 'en')}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="play-circle" size={32} color={Colors.wordCard.text.secondary} />
+          </TouchableOpacity>
           <Text style={styles.englishSentence}>{englishSentence}</Text>
-          {chineseSentence && (
-            <Text style={styles.chineseSentence}>{chineseSentence}</Text>
-          )}
         </View>
+        {chineseSentence && (
+          <View style={styles.sentencePair}>
+            <TouchableOpacity 
+              style={styles.playButton}
+              onPress={() => handlePlayPress(index + 1, 'zh')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="play-circle" size={32} color={Colors.wordCard.text.secondary} />
+            </TouchableOpacity>
+            <Text style={styles.chineseSentence}>{chineseSentence}</Text>
+          </View>
+        )}
       </View>
     );
   };
@@ -81,26 +90,30 @@ const styles = StyleSheet.create({
   sentencesContainer: {
     gap: Spacing.lg,
   },
+  sentencePairContainer: {
+    gap: Spacing.sm,
+  },
   sentencePair: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: Spacing.md,
+    flex: 1,
   },
   playButton: {
     marginTop: -4,
   },
-  sentenceContent: {
-    flex: 1,
-    gap: Spacing.sm,
-  },
   englishSentence: {
+    flex: 1,
     fontSize: FontSizes.md,
     color: Colors.wordCard.text.primary,
     lineHeight: 22,
+    flexWrap: 'wrap',
   },
   chineseSentence: {
+    flex: 1,
     fontSize: FontSizes.md,
     color: Colors.wordCard.text.secondary,
     lineHeight: 22,
+    flexWrap: 'wrap',
   },
 });

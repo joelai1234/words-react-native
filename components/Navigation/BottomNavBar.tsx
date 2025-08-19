@@ -32,7 +32,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         <Ionicons 
           name="chevron-back" 
           size={32} 
-          color={canGoPrevious ? Colors.wordCard.text.primary : Colors.wordCard.text.secondary} 
+          color={canGoPrevious ? Colors.wordCard.text.white : Colors.wordCard.text.secondary} 
         />
       </TouchableOpacity>
 
@@ -44,7 +44,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         <Ionicons 
           name={isStarred ? "star" : "star-outline"} 
           size={32} 
-          color={isStarred ? Colors.wordCard.primary.yellow : Colors.wordCard.text.primary} 
+          color={isStarred ? Colors.wordCard.primary.yellow : Colors.wordCard.text.white} 
         />
       </TouchableOpacity>
 
@@ -57,7 +57,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         <Ionicons 
           name="chevron-forward" 
           size={32} 
-          color={canGoNext ? Colors.wordCard.text.primary : Colors.wordCard.text.secondary} 
+          color={canGoNext ? Colors.wordCard.text.white : Colors.wordCard.text.secondary} 
         />
       </TouchableOpacity>
     </View>
