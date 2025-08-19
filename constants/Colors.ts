@@ -1,8 +1,3 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
@@ -22,5 +17,32 @@ export const Colors = {
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
     tabIconSelected: tintColorDark,
+  },
+  // 新增單字卡應用程式顏色
+  wordCard: {
+    primary: {
+      red: '#FF4444',
+      blue: '#4A90E2',
+      yellow: '#FFB800',
+    },
+    background: {
+      white: '#FFFFFF',
+      lightGray: '#F5F5F5',
+      darkGray: '#333333',
+    },
+    text: {
+      primary: '#000000',
+      secondary: '#666666',
+      white: '#FFFFFF',
+    },
+    border: {
+      light: '#E0E0E0',
+      medium: '#CCCCCC',
+    },
+    button: {
+      primary: '#4A90E2',
+      secondary: '#F0F0F0',
+      pressed: 'rgba(0, 0, 0, 0.1)',
+    },
   },
 };
