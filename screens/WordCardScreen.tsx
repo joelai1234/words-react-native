@@ -63,19 +63,29 @@ export const WordCardScreen: React.FC = () => {
   };
 
   const handlePrevious = () => {
+    if (!data) return;
+    let newIndex: number;
     if (currentIndex > 0) {
-      const newIndex = currentIndex - 1;
-      scrollViewRef.current?.scrollTo({ x: newIndex * SCREEN_WIDTH, animated: true });
-      setCurrentIndex(newIndex);
+      newIndex = currentIndex - 1;
+    } else {
+      // Wrap to last card
+      newIndex = data.cards.length - 1;
     }
+    scrollViewRef.current?.scrollTo({ x: newIndex * SCREEN_WIDTH, animated: true });
+    setCurrentIndex(newIndex);
   };
 
   const handleNext = () => {
-    if (data && currentIndex < data.cards.length - 1) {
-      const newIndex = currentIndex + 1;
-      scrollViewRef.current?.scrollTo({ x: newIndex * SCREEN_WIDTH, animated: true });
-      setCurrentIndex(newIndex);
+    if (!data) return;
+    let newIndex: number;
+    if (currentIndex < data.cards.length - 1) {
+      newIndex = currentIndex + 1;
+    } else {
+      // Wrap to first card
+      newIndex = 0;
     }
+    scrollViewRef.current?.scrollTo({ x: newIndex * SCREEN_WIDTH, animated: true });
+    setCurrentIndex(newIndex);
   };
 
   const handleStar = () => {
@@ -153,8 +163,8 @@ export const WordCardScreen: React.FC = () => {
         onPrevious={handlePrevious}
         onNext={handleNext}
         onStar={handleStar}
-        canGoPrevious={currentIndex > 0}
-        canGoNext={currentIndex < data.cards.length - 1}
+        canGoPrevious={true}
+        canGoNext={true}
         isStarred={isStarred}
       />
     </SafeAreaView>
