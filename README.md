@@ -1,50 +1,93 @@
-# Welcome to your Expo app 👋
+# Words React Native App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native application built with Expo for learning and practicing vocabulary.
 
-## Get started
+## Prerequisites
 
-1. Install dependencies
+- Node.js (LTS version recommended)
+- npm or yarn
+- iOS Simulator (for iOS development)
+- Android Studio and Android Emulator (for Android development)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/)
 
+## Getting Started
+
+1. Clone the repository
+   ```bash
+   git clone https://github.com/joelai1234/words-react-native.git
+   cd words-react-native
+   ```
+
+2. Install dependencies
    ```bash
    npm install
    ```
 
-2. Start the app
+## Running the App
 
+You can run the app in different environments:
+
+1. Start the development server
    ```bash
+   npm start
+   # or
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+2. Run on specific platforms
+   ```bash
+   # For iOS
+   npm run ios
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   # For Android
+   npm run android
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   # For web
+   npm run web
+   ```
 
-## Get a fresh project
+## Testing
 
-When you're ready, run:
+The project uses Jest for testing. Here are the available test commands:
 
 ```bash
-npm run reset-project
+# Run all tests
+npm test
+
+# Run tests in watch mode (for development)
+npm run test:watch
+
+# Run tests with coverage report
+npm run test:coverage
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Development
 
-## Learn more
+- The main application code is in the `app` directory
+- This project uses [Expo Router](https://docs.expo.dev/router/introduction/) for file-based routing
+- Components are located in the `components` directory
+- Tests are located in the `__tests__` directory
 
-To learn more about developing your project with Expo, look at the following resources:
+## Available Scripts
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- `npm start` - Start the Expo development server
+- `npm run ios` - Run on iOS simulator
+- `npm run android` - Run on Android emulator/device
+- `npm run web` - Run in web browser
+- `npm run lint` - Run ESLint
+- `npm test` - Run tests
+- `npm run reset-project` - Reset the project to a fresh state
 
-## Join the community
+## Learn More
 
-Join our community of developers creating universal apps.
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Native Documentation](https://reactnative.dev/)
+- [Expo Router Documentation](https://docs.expo.dev/router/introduction/)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Contributing
+
+Feel free to submit issues and enhancement requests.
+
+## License
+
+This project is private and proprietary.
