@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
 import { Colors } from '@/constants/Colors';
 import { FontSizes, Spacing, BorderRadius } from '@/constants/dimensions';
 import { WordRoot } from '@/types/word.types';
@@ -11,13 +10,7 @@ interface WordRootsTableProps {
 }
 
 export const WordRootsTable: React.FC<WordRootsTableProps> = ({ wordRoots, word }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-
   if (!wordRoots || wordRoots.length === 0) return null;
-
-  const toggleExpanded = () => {
-    setIsExpanded(!isExpanded);
-  };
 
   const renderWordParts = () => {
     const parts = wordRoots.filter(root => root.part !== null);
@@ -41,37 +34,31 @@ export const WordRootsTable: React.FC<WordRootsTableProps> = ({ wordRoots, word 
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity 
-        style={styles.header}
-        onPress={toggleExpanded}
-        activeOpacity={0.7}
-      >
+      <View style={styles.header}>
         <View style={styles.toggleButton}>
           <Text style={styles.toggleText}>單字拆解</Text>
         </View>
-      </TouchableOpacity>
+      </View>
 
-      {isExpanded && (
-        <View style={styles.content}>
-          {renderWordParts()}
-          <Text style={styles.wordInterpretation}>
-            意思是「{wordRoots.find(r => r.part === null)?.note || ''}」
-          </Text>
-          
-          <View style={styles.table}>
-            <View style={styles.tableHeader}>
-              <Text style={styles.tableHeaderText}>詞素</Text>
-              <Text style={styles.tableHeaderText}>解析</Text>
-            </View>
-            {wordRoots.filter(root => root.part !== null).map((root) => (
-              <View key={root.id} style={styles.tableRow}>
-                <Text style={styles.tableCell}>{root.part}</Text>
-                <Text style={styles.tableCell}>{root.note}</Text>
-              </View>
-            ))}
+      <View style={styles.content}>
+        {renderWordParts()}
+        <Text style={styles.wordInterpretation}>
+          意思是「{wordRoots.find(r => r.part === null)?.note || ''}」
+        </Text>
+        
+        <View style={styles.table}>
+          <View style={styles.tableHeader}>
+            <Text style={styles.tableHeaderText}>詞素</Text>
+            <Text style={styles.tableHeaderText}>解析</Text>
           </View>
+          {wordRoots.filter(root => root.part !== null).map((root) => (
+            <View key={root.id} style={styles.tableRow}>
+              <Text style={styles.tableCell}>{root.part}</Text>
+              <Text style={styles.tableCell}>{root.note}</Text>
+            </View>
+          ))}
         </View>
-      )}
+      </View>
     </View>
   );
 };
@@ -81,7 +68,8 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   header: {
-    alignItems: 'center',
+    alignItems: 'flex-start',
+    marginBottom: Spacing.lg,
   },
   toggleButton: {
     backgroundColor: Colors.wordCard.button.primary,
@@ -95,7 +83,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   content: {
-    marginTop: Spacing.lg,
     padding: Spacing.lg,
     backgroundColor: Colors.wordCard.background.lightGray,
     borderRadius: BorderRadius.md,
